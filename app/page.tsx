@@ -1,103 +1,249 @@
-import Image from "next/image";
+'use client'
+
+import { useState, useEffect } from 'react'
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [isDarkMode, setIsDarkMode] = useState(false)
+  const [primaryColor, setPrimaryColor] = useState('#6C63FF')
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  useEffect(() => {
+    // Check for saved theme preference
+    const savedTheme = localStorage.getItem('theme')
+    const savedColor = localStorage.getItem('primaryColor')
+    
+    if (savedTheme === 'dark') {
+      setIsDarkMode(true)
+      document.documentElement.setAttribute('data-theme', 'dark')
+    }
+    
+    if (savedColor) {
+      setPrimaryColor(savedColor)
+      document.documentElement.style.setProperty('--primary-color', savedColor)
+    }
+  }, [])
+
+  const toggleMenu = () => {
+    setIsMenuOpen(!isMenuOpen)
+  }
+
+  const toggleTheme = () => {
+    const newTheme = !isDarkMode
+    setIsDarkMode(newTheme)
+    
+    if (newTheme) {
+      document.documentElement.setAttribute('data-theme', 'dark')
+      localStorage.setItem('theme', 'dark')
+    } else {
+      document.documentElement.removeAttribute('data-theme')
+      localStorage.setItem('theme', 'light')
+    }
+  }
+
+  const changePrimaryColor = (color: string) => {
+    setPrimaryColor(color)
+    document.documentElement.style.setProperty('--primary-color', color)
+    localStorage.setItem('primaryColor', color)
+  }
+
+  const handleWelcomeClick = () => {
+    alert('Hello! 👋 Thanks for visiting my digital business card!')
+  }
+
+  const handleContactSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    alert('Thank you for your message! I\'ll get back to you soon.')
+    // Reset form
+    const form = e.target as HTMLFormElement
+    form.reset()
+  }
+
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId)
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' })
+    }
+    setIsMenuOpen(false)
+  }
+
+  return (
+    <>
+      {/* Navigation */}
+      <nav className="navbar">
+        <div className="nav-brand">CMS</div>
+        <button 
+          className="nav-toggle" 
+          onClick={toggleMenu}
+          aria-label="toggle navigation"
+        >
+          <span className={`hamburger ${isMenuOpen ? 'active' : ''}`}></span>
+        </button>
+        <ul className={`nav-menu ${isMenuOpen ? 'active' : ''}`}>
+          <li><a href="#home" onClick={() => scrollToSection('home')}>Home</a></li>
+          <li><a href="#experience" onClick={() => scrollToSection('experience')}>Experience</a></li>
+          <li><a href="#contact" onClick={() => scrollToSection('contact')}>Contact</a></li>
+        </ul>
+      </nav>
+
+      {/* Main Card */}
+      <main className="card" id="home">
+        <img 
+          className="avatar" 
+          src="/cristine.jpg" 
+          alt="Profile picture of Cristine"
+        />
+        
+        <div className="card-content">
+          <div className="name-container">
+            <h1 className="name">Cristine Mariel Sabado</h1>
+          </div>
+          <p className="title">Marketing Committee at AWS Learning Club Gordon College</p>
+          <p className="location">Subic, Zambales, Philippines • 20 y/o</p>
+          
+          <div className="interests">
+            <span className="interest-tag">#CloudComputing</span>
+            <span className="interest-tag">#DigitalMarketing</span>
+            <span className="interest-tag">#ContentCreation</span>
+          </div>
+          
+          <p>
+            Hi! I'm 20 years old, always eager to explore new horizons As part of the Marketing Committee 
+            at the AWS Learning Club, I've been building my skills not just in tech, but also in connecting 
+            with people and sharing impactful ideas. I'm passionate about continuous learning and believe 
+            that growth never stops
+          </p>
+          
+          <p className="quote">- It's Always Day One :)</p>
+          
+          <div className="links">
+            <a 
+              href="https://www.linkedin.com/in/cristine-sabado-7a43a3371" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="link"
+            >
+              <i className="fab fa-linkedin"></i> LinkedIn
+            </a>
+            <a 
+              href="https://github.com/Cristineddd" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="link"
+            >
+              <i className="fab fa-github"></i> GitHub
+            </a>
+            <a 
+              href="https://www.facebook.com/cristxneeeee/" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="link"
+            >
+              <i className="fab fa-facebook"></i> Facebook
+            </a>
+            <a 
+              href="mailto:Cristine@s7mediaworks.com" 
+              className="link"
+            >
+              <i className="fas fa-envelope"></i> Email
+            </a>
+          </div>
+
+          <div className="actions">
+            <button 
+              id="welcomeBtn" 
+              className="welcome-btn"
+              onClick={handleWelcomeClick}
+            >
+              Say hello! 👋
+            </button>
+          </div>
+
+          <div className="color-palette">
+            {['#6C63FF', '#FF6B6B', '#4ECDC4', '#FF9F43', '#9B59B6', '#2ecc71'].map((color) => (
+              <div
+                key={color}
+                className="color-option"
+                style={{ backgroundColor: color }}
+                onClick={() => changePrimaryColor(color)}
+              />
+            ))}
+          </div>
+
+          {/* Experience Section */}
+          <div className="more-about" id="experience">
+            <div className="experience-section">
+              <h2>Work Experience</h2>
+              <div className="about-section">
+                <h3><i className="fas fa-briefcase"></i> S7 Media Works</h3>
+                <p><strong>Channel Development & Assistant</strong> (Work From Home)</p>
+                <br />
+                <p>• Specializing in channel development and management for digital content platforms</p>
+                <p>• Assisting in content strategy and channel growth initiatives</p>
+                <p>• Collaborating with creative teams to optimize content performance</p>
+              </div>
+            </div>
+            
+            <div className="experience-section">
+              <h2>Organization Experience</h2>
+              <div className="about-section">
+                <h3><i className="fas fa-users"></i> AWS Learning Club Gordon College</h3>
+                <p><strong>Marketing Committee Member & Social Media Manager</strong> (2025 - Present)</p>
+                <br />
+                <p>• Develop and implement social media strategies to increase engagement</p>
+                <p>• Contribute to marketing strategies and promotional activities</p>
+                <p>• Assist in organizing tech-related events and workshops</p>
+              </div>
+            </div>
+          </div>
         </div>
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
-  );
+
+      {/* Contact Section */}
+      <section id="contact" className="contact-section">
+        <div className="container">
+          <h2>Contact Me</h2>
+          <form id="contactForm" className="contact-form" onSubmit={handleContactSubmit}>
+            <div className="form-group">
+              <input 
+                type="text" 
+                id="name" 
+                name="name" 
+                placeholder="Your Name" 
+                required 
+              />
+            </div>
+            <div className="form-group">
+              <input 
+                type="email" 
+                id="email" 
+                name="email" 
+                placeholder="Your Email" 
+                required 
+              />
+            </div>
+            <div className="form-group">
+              <textarea 
+                id="message" 
+                name="message" 
+                placeholder="Your Message" 
+                required 
+              />
+            </div>
+            <button type="submit" className="submit-btn">
+              Send Message
+            </button>
+          </form>
+        </div>
+      </section>
+
+      {/* Theme Toggle */}
+      <div 
+        id="theme-toggle" 
+        className="theme-toggle"
+        onClick={toggleTheme}
+      >
+        <i className={`fas ${isDarkMode ? 'fa-sun' : 'fa-moon'}`}></i>
+      </div>
+    </>
+  )
 }
