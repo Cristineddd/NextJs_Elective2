@@ -115,12 +115,7 @@ export default function AboutPage() {
                 I'm always open to collaboration and new learning opportunities. 
                 Feel free to reach out via the Contact page.
               </p>
-              <button 
-                onClick={() => window.location.href = '/contact'}
-                className="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-transform"
-              >
-                Get In Touch
-              </button>
+              <a href="/contact" className="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-transform">Get In Touch</a>
             </div>
           </div>
         </div>

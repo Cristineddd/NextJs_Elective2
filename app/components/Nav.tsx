@@ -20,13 +20,13 @@ export default function Nav() {
 
       <ul className={`nav-menu ${isOpen ? 'active' : ''}`}>
         <li>
-          <Link href="/" onClick={() => setIsOpen(false)}>Home</Link>
+          <Link href="/">Home</Link>
         </li>
         <li>
-          <Link href="/about" onClick={() => setIsOpen(false)}>About</Link>
+          <Link href="/about">About</Link>
         </li>
         <li>
-          <Link href="/contact" onClick={() => setIsOpen(false)}>Contact</Link>
+          <Link href="/contact">Contact</Link>
         </li>
       </ul>
     </nav>
